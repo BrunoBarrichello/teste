@@ -1,0 +1,19 @@
+.badge-emviagem {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+}
+
+.badge-encerrado {
+  background-color: #ffcdd2;
+  color: #b71c1c;
+}
+
+.badge-situacao {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}

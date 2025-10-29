@@ -1,0 +1,57 @@
+#sidebar span {
+  opacity: 0;
+  transition-duration: 300ms;
+}
+
+#sidebar:hover span {
+  opacity: 1;
+}
+
+#sidebar #dropdown {
+  opacity: 0;
+  transition-duration: 300ms;
+}
+
+#sidebar:hover #dropdown {
+  opacity: 1;
+}
+
+@media(max-width: 640px) {
+  #sidebar #dropdown {
+    opacity: 1;
+  }
+
+  #sidebar span {
+    opacity: 1;
+  }
+}
+
+.h-sidebar {
+  @media (min-height: 500px) {
+    height: calc(100vh - 10.04vh) !important;
+  }
+
+  @media (min-height: 640px) {
+    height: calc(100vh - 10.04vh) !important;
+  }
+
+  @media (min-height: 768px) {
+    height: 91.7vh !important;
+  }
+
+  @media (min-height: 945px) {
+    height: 93.2vh !important;
+  }
+
+  @media (min-height: 1024px) {
+    height: calc(100vh - 6.3vh) !important;
+  }
+
+  @media (min-height: 1280px) {
+    height: calc(100vh - 5vh) !important;
+  }
+
+  @media (min-height: 1536px) {
+    height: calc(100vh - 4.19vh) !important;
+  }
+}

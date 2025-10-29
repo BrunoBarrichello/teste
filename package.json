@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@ngx-dropzone/cdk": "^17.3.0",
+    "@ngx-dropzone/material": "^17.3.0",
+    "angular-tidsoftware": "^0.0.51"
+  }
+}

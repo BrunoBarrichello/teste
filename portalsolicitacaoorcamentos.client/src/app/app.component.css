@@ -1,0 +1,97 @@
+.layout-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+app-nav-menu {
+  transition: width 0.3s ease;
+  height: auto;
+  z-index: 300;
+}
+
+  app-nav-menu.nav-open {
+    width: 250px;
+  }
+
+  app-nav-menu.nav-closed {
+    width: 60px; /* ou 0 se quiser esconder completamente */
+  }
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+app-header {
+  height: 65px;
+  flex-shrink: 0;
+  z-index: 101;
+}
+
+.router-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  background-color: #f9f9f9;
+}
+
+::ng-deep th {
+  z-index: 20 !important;
+  padding: 0
+}
+
+::ng-deep .mat-mdc-table-sticky-border-elem-right {
+  right: -6px !important;
+  z-index: 20 !important;
+}
+
+::ng-deep .borda-cabecalho-grupo {
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+::ng-deep td {
+  text-align: center !important;
+}
+
+::ng-deep mat-dialog-container,
+::ng-deep .mdc-dialog__container {
+  width: 90vw !important;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+::ng-deep mat-card-actions {
+  z-index: 21 !important;
+}
+
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+::ng-deep .mdc-notched-outline__notch {
+  border-right: unset !important;
+}
+
+::ng-deep .mdc-card__actions {
+  padding: unset !important;
+}
+
+::ng-deep ngx-mat-dropzone {
+  outline: none !important;
+}
+
+::ng-deep .file-name-ellipsis {
+  max-width: 60vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: middle;
+}

@@ -1,0 +1,7 @@
+.container-center {
+    max-height: 90dvh;
+    max-width: 95dvw;
+    width: 24rem !important;
+    height: fit-content !important;
+    overflow-y: auto;
+}

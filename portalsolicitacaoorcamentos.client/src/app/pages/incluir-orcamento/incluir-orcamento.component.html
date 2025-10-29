@@ -1,0 +1,55 @@
+<div class="w-full lg:p-4 lg:w-full">
+    <mat-card>
+        <mat-card-header class="flex items-center">
+            <mat-card-title class="text-2xl pb-4">Inclusão de Solicitação de Orçamento</mat-card-title>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content>
+            <loading-tid nome="inclusaoOrcamento"></loading-tid>
+            <form [formGroup]="formInclusaoOrcamento" class="flex flex-col space-y-4">
+                <div class="flex flex-wrap">
+                    <mat-card class="mt-5 w-full">
+                        <mat-card-content class="flex flex-col">
+                            <label tidLabel>Observação</label>
+                            <textarea tidTextArea class="w-full" rows="3" formControlName="observacao"
+                                title="Observação para o orçamento"></textarea>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Clique ou arraste anexos aqui...</mat-label>
+                    <ngx-mat-dropzone>
+                        <input type="file" fileInput multiple (input)="onInputFile($event)" />
+
+                        @for (file of files; track file.name) {
+                        <mat-chip-row (click)="descricaoInput.focus(); $event.stopPropagation()"
+                            style="height: 70px !important;" (removed)="remove(file)">
+                            <span class="file-name-ellipsis">{{ file.name }}</span>
+
+                            <input tidInput #descricaoInput type="text" placeholder="Descrição..."
+                                class="w-full text-center" title="Descrição do Arquivo" [value]="getDescricao(file)"
+                                (input)="atualizarDescricao(file, $any($event.target).value)" />
+                            <button matChipRemove>
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip-row>
+                        }
+                    </ngx-mat-dropzone>
+
+                    <mat-icon matSuffix>cloud_upload</mat-icon>
+                </mat-form-field>
+                <br />
+            </form>
+            <mat-card-actions class="sticky bottom-0 z-10 p-0 mt-auto  gap-4 justify-end">
+                <button mat-flat-button color="primary" (click)="enviar()">
+                    <span>Salvar</span>&nbsp;<fa-icon [icon]="faCheck"></fa-icon>
+                </button>
+
+                <button mat-flat-button color="warn" (click)="cancelarButton()">
+                    <span>Cancelar</span>&nbsp;<fa-icon [icon]="faBan"></fa-icon>
+                </button>
+            </mat-card-actions>
+        </mat-card-content>
+    </mat-card>
+</div>

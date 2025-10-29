@@ -1,0 +1,35 @@
+<aside id="sidebar" class="fixed sm:static z-150 top-0 left-0 h-full sm:h-sidebar
+              w-60 sm:w-14 hover:sm:w-60
+              bg-white border-gray-200
+              transform transition-transform duration-300
+              -translate-x-full sm:translate-x-0" aria-label="Sidebar" (mouseleave)="closeAllAccordions()">
+  <div class="px-3 pb-4 overflow-hidden overflow-y-auto bg-white">
+    <br />
+    <ul class="space-y-2 font-medium">
+      <li>
+        <button type="button"
+          class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-200 group w-full text-left focus:outline-none"
+          aria-controls="dropdown-servicos" (click)="toggleCompras()">
+          <fa-icon class="flex-shrink-0 w-4 h-6 text-gray-500 transition duration-75 group-hover:text-gray-900"
+            [icon]="faList"></fa-icon>
+          <span class="w-full ms-3">Solicitações</span>
+          <span class="inline-flex items-center justify-center px-2 ms-3 text-sm font-medium">
+            <fa-icon class="flex-shrink-0 w-4 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"
+              [icon]="isOpenCompras ? faChevronUp : faChevronDown"></fa-icon>
+          </span>
+        </button>
+        <ul id="dropdown-servicos" class="py-2 space-y-2 pl-5 collapsible" [ngClass]="{'hidden': !isOpenCompras}">
+          <li>
+            <a routerLink="/ListarOrcamentos"
+              class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-200 group" routerLinkActive=""
+              [routerLinkActiveOptions]="{exact:true}">
+              <fa-icon class="flex-shrink-0 w-4 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"
+                [icon]="faHandHoldingDollar"></fa-icon>
+              <span class="ms-3">Orçamentos</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</aside>

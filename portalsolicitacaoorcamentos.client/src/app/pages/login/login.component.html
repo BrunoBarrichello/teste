@@ -1,0 +1,22 @@
+<form [formGroup]="loginForm" (submit)="login()" class="w-full h-screen">
+  <div class="h-full flex justify-center items-center">
+    <mat-card class="container-center">
+      <mat-card-content>
+        <loading-tid nome="login"></loading-tid>
+        <div class="flex flex-col space-y-5">
+          <div class="flex flex-col space-y-2">
+            <div class="flex flex-col">
+              <label tidLabel pequeno="true">Usuário:</label>
+              <input formControlName="identificacao" tidInput type="text" placeholder="" />
+            </div>
+            <div class="flex flex-col">
+              <label tidLabel pequeno="true">Senha:</label>
+              <input formControlName="senha" tidInput type="password" placeholder="*******" />
+            </div>
+          </div>
+          <button type="submit" mat-flat-button color="accent">Entrar</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</form>

@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* 
+html,
+body {
+  height: 100%;
+  background-color: #f6f9fa;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+} */
+
+
+:root {
+  /* COFER - cores principais */
+  --cofer-green-light: #A8CF45;  /* destaque / sucesso */
+  --cofer-green:       #009654;  /* ação / primária */
+  --cofer-green-dark:  #184C47;  /* cabeçalhos/barras */
+  --cofer-gray:        #4B4B4D;  /* texto principal */
+
+  /* secundárias (do manual: cinzas e amarelo mostarda aproximado) */
+  --cofer-gray-50: rgba(0,0,0,.5);
+  --cofer-gray-80: rgba(0,0,0,.8);
+  --cofer-mustard: #E6B800; /* CMYK(Y100,M20) aproximado */
+
+  /* superfícies e estados */
+  --surface: #ffffff;
+  --surface-2: #f7f7f7;
+  --border: rgba(0,0,0,.12);
+  --focus: #5ec2a1; /* auto-contrast com verdes */
+}
+
+/* Tipografia base (fallbacks com boa leitura) */
+:root {
+  --font-headings: "Inter", "Proxima Nova", "Frutiger", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --font-body:     "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--surface-2);
+  color: var(--cofer-gray);
+  font-family: var(--font-body);
+}
+
+h1,h2,h3,h4,h5,h6,.mat-headline-1,.mat-title-large { font-family: var(--font-headings); color: var(--cofer-green-dark); }
+a { color: var(--cofer-green); }
+a:hover { color: var(--cofer-green-dark); }
+
+/* Estados de foco acessíveis */
+*:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Botões “brand” (para onde não usar Material) */
+.btn-brand {
+  background: var(--cofer-green);
+  color: white;
+  border-radius: 10px;
+  padding: .625rem 1rem;
+  font-weight: 600;
+  transition: filter .2s ease, transform .02s ease;
+}
+.btn-brand:hover { filter: brightness(1.04); }
+.btn-brand:active { transform: translateY(1px); }
+.btn-outline-brand {
+  color: var(--cofer-green);
+  border: 1px solid var(--cofer-green);
+  background: transparent;
+  border-radius: 10px;
+  padding: .625rem 1rem;
+  font-weight: 600;
+}

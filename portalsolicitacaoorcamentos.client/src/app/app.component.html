@@ -1,0 +1,16 @@
+<div class="flex flex-col min-h-screen w-full overflow-x-hidden">
+  <!-- Header fixo com largura total -->
+  <app-header *ngIf="mostraMenu" class="w-full"></app-header>
+
+  <!-- Corpo ocupa toda a altura restante -->
+  <div class="flex flex-1 h-full">
+    <!-- Sidebar lateral -->
+    <app-nav-menu *ngIf="mostraMenu" #navMenu ></app-nav-menu>
+
+    <!-- Conteúdo central com router-outlet -->
+    <div class="flex-grow flex flex-col p-0 h-full overflow-auto">
+      <loading-tid nome="load"></loading-tid>
+      <router-outlet ></router-outlet>
+    </div>
+  </div>
+</div>
